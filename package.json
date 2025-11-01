@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-bot-manager",
+  "version": "1.0.0",
+  "description": "Multi-bot WhatsApp manager (single URL, spawn bots by POST) — business logic unchanged.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "whatsapp-web.js": "^1.24.0"
+  }
+}

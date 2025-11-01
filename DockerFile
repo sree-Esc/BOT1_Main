@@ -1,0 +1,27 @@
+FROM node:20-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    chromium \
+    fonts-liberation \
+    ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd -m -u 1001 appuser
+
+ENV PUPPETEER_SKIP_DOWNLOAD=true
+ENV CHROMIUM_PATH=/usr/bin/chromium
+ENV NODE_ENV=production
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --omit=dev || npm install --omit=dev
+
+COPY server.js ./
+
+RUN mkdir -p /mnt/data && chown -R 1001:1001 /mnt/data
+USER appuser
+
+EXPOSE 8080
+ENV NODE_OPTIONS=--max_old_space_size=1024
+
+CMD ["node", "server.js"]
